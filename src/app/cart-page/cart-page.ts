@@ -10,7 +10,7 @@ import { CartPageItem } from "../cart-page-item/cart-page-item"
   templateUrl: './cart-page.html',
   styleUrl: './cart-page.scss',
 })
-export class CartPage {
+export class CartPage implements OnInit {
   items: any[] = [];
 
   ngOnInit() {

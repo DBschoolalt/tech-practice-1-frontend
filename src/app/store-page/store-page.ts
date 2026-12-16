@@ -11,10 +11,10 @@ import { StorePageItem } from "../store-page-item/store-page-item"
   templateUrl: './store-page.html',
   styleUrl: './store-page.scss',
 })
-export class StorePage {
+export class StorePage implements OnInit {
   items: any[] = [];
   filteredItems: any[] = [];
-  searchTerm: string = ''
+  searchTerm = ''
 
   ngOnInit() {
     this.load()
@@ -26,7 +26,7 @@ export class StorePage {
     ) {}
 
   filterItems(searchTerm: string) {
-    let term = searchTerm.toLowerCase()
+    const term = searchTerm.toLowerCase()
     this.filteredItems = this.items.filter((item) => item.name.toLowerCase().includes(term))
     this.changeDetectorRef.detectChanges()
   }

@@ -10,15 +10,15 @@ import { Data } from '../data';
   templateUrl: './edit-page.html',
   styleUrl: './edit-page.scss',
 })
-export class EditPage {
+export class EditPage implements OnInit {
   items: any[] = [];
 
-  id: number = 0;
-  name: string = 'noitem';
-  desc: string = 'nodesc';
-  price: number = 0;
-  amount: number = 0;
-  image_path: string = 'noimage';
+  id = 0;
+  name = 'noitem';
+  desc = 'nodesc';
+  price = 0;
+  amount = 0;
+  image_path = 'noimage';
 
   ngOnInit() {
     this.load()
