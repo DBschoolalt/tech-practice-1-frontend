@@ -1,10 +1,11 @@
 import { Component, Input, OnInit, Output, EventEmitter, inject} from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { Item } from '../item'
 import { Data } from '../data'
 
 @Component({
   selector: 'app-cart-page-item',
-  imports: [],
+  imports: [CurrencyPipe],
   templateUrl: './cart-page-item.html',
   styleUrl: './cart-page-item.scss',
 })

@@ -1,23 +1,25 @@
-<div class = "item-cointainer">
+<article class="item-card">
+	<div class="item-card__media">
+		<img 
+			[src]="image_path" 
+			[alt]="item.name" 
+			class="item-card__image" 
+			loading="lazy" 
+		/>
+	</div>
+	
+	<div class="item-card__content">
+		<header class="item-card__header">
+			<h3 class="item-card__title">{{ item.name }}</h3>
+			<p class="item-card__description">{{ item.desc }}</p>
+		</header>
 
-	<div class = "item">
-
-		<div class="imgbox" [style.background-image]="'url(' + image_path + ')'"></div>
-		
-		<div class="infobox">
-
-			<p class = "item-name">{{item.name}}<p>
-			<p class = "item-description">{{item.desc}}<p>
-
-			<div class = "item-pricebox">
-
-				<p class = "item-price">${{item.price}}<p>
-				<button (click)="removeFromCart()">Remove From Cart</button>
-
-			</div>
-
+		<div class="item-card__footer">
+			<span class="item-card__price">{{ item.price | currency }}</span>
+			<button type="button" class="item-card__button" (click)="removeFromCart()">
+				Remove From Cart
+			</button>
 		</div>
-
 	</div>
 
-</div>
+</article>

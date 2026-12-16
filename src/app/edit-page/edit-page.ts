@@ -2,11 +2,12 @@ import { Component, ChangeDetectorRef, OnInit, inject } from '@angular/core';
 import { FormsModule } from "@angular/forms"
 
 import { Data } from '../data';
-import { Item } from '../item'
+import { Item } from '../item';
+import { EditPageItem } from "../edit-page-item/edit-page-item";
 
 @Component({
   selector: 'app-edit-page',
-  imports: [FormsModule],
+  imports: [FormsModule, EditPageItem],
   templateUrl: './edit-page.html',
   styleUrl: './edit-page.scss',
 })

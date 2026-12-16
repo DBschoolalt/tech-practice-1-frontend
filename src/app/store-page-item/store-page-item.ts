@@ -1,11 +1,12 @@
 import { Component, Input, OnInit, inject } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { Item } from '../item'
 import { Data } from '../data'
 //import { Logger } from '../logger'
 
 @Component({
   selector: 'app-store-page-item',
-  imports: [],
+  imports: [CurrencyPipe],
   templateUrl: './store-page-item.html',
   styleUrl: './store-page-item.scss',
 })
