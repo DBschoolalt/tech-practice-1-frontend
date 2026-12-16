@@ -1,29 +1,27 @@
-import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit, inject } from '@angular/core';
 import { FormsModule } from "@angular/forms"
-import { NgFor  } from '@angular/common';
 
 import { Data } from '../data';
+import { Item } from '../item';
 import { StorePageItem } from "../store-page-item/store-page-item"
 
 @Component({
   selector: 'app-store-page',
-  imports: [StorePageItem, NgFor, FormsModule],
+  imports: [StorePageItem, FormsModule],
   templateUrl: './store-page.html',
   styleUrl: './store-page.scss',
 })
 export class StorePage implements OnInit {
-  items: any[] = [];
-  filteredItems: any[] = [];
+  items: Item[] = [];
+  filteredItems: Item[] = [];
   searchTerm = ''
 
   ngOnInit() {
     this.load()
   }
 
-  constructor(
-    private data: Data,
-    private changeDetectorRef: ChangeDetectorRef,
-    ) {}
+  private readonly data: Data = inject(Data);
+  private readonly changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
 
   filterItems(searchTerm: string) {
     const term = searchTerm.toLowerCase()

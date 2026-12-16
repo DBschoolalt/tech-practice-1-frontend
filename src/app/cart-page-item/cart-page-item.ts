@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter} from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, inject} from '@angular/core';
 import { Item } from '../item'
 import { Data } from '../data'
 
@@ -22,10 +22,8 @@ export class CartPageItem implements OnInit {
   @Output() removedItemFromCart = new EventEmitter();
 
 
+  private readonly data: Data = inject(Data);
   image_path = ''
-  constructor( 
-    private data: Data,
-    ) { }
 
   ngOnInit() {
     this.image_path= this.data.getImagePath(this.item.image_path)

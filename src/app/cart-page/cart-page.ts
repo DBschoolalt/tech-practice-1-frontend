@@ -1,26 +1,24 @@
-import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
-import { NgFor  } from '@angular/common';
+import { Component, ChangeDetectorRef, OnInit, inject} from '@angular/core';
 
+import { Item } from '../item'
 import { Data } from '../data';
 import { CartPageItem } from "../cart-page-item/cart-page-item"
 
 @Component({
   selector: 'app-cart-page',
-  imports: [CartPageItem, NgFor],
+  imports: [CartPageItem],
   templateUrl: './cart-page.html',
   styleUrl: './cart-page.scss',
 })
 export class CartPage implements OnInit {
-  items: any[] = [];
+  private readonly data: Data = inject(Data);
+  private readonly changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
+
+  items: Item[] = [];
 
   ngOnInit() {
     this.load()
   }
-
-  constructor(
-    private data: Data,
-    private changeDetectorRef: ChangeDetectorRef,
-    ) {}
 
   clearCart() {
     this.data.clearCart(1)

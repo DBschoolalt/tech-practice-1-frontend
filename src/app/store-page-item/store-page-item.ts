@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, inject } from '@angular/core';
 import { Item } from '../item'
 import { Data } from '../data'
 //import { Logger } from '../logger'
@@ -20,11 +20,8 @@ export class StorePageItem implements OnInit {
       amount: 1,
     };
 
+  private readonly data: Data = inject(Data)
   image_path = ''
-  constructor(
-    private data: Data,
-    ){ 
-  }
 
   ngOnInit() {
     this.image_path= this.data.getImagePath(this.item.image_path)

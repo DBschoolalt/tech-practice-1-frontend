@@ -1,17 +1,20 @@
-import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit, inject } from '@angular/core';
 import { FormsModule } from "@angular/forms"
-import { NgFor  } from '@angular/common';
 
 import { Data } from '../data';
+import { Item } from '../item'
 
 @Component({
   selector: 'app-edit-page',
-  imports: [NgFor, FormsModule],
+  imports: [FormsModule],
   templateUrl: './edit-page.html',
   styleUrl: './edit-page.scss',
 })
 export class EditPage implements OnInit {
-  items: any[] = [];
+  items: Item[] = [];
+
+  private readonly data: Data = inject(Data);
+  private readonly changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
 
   id = 0;
   name = 'noitem';
@@ -23,11 +26,6 @@ export class EditPage implements OnInit {
   ngOnInit() {
     this.load()
   }
-
-  constructor(
-    private data: Data,
-    private changeDetectorRef: ChangeDetectorRef,
-    ) {}
 
   onSubmit() {
     console.log(this.id, this.name, this.desc, this.price, this.amount, this.image_path)

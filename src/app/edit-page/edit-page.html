@@ -1,4 +1,5 @@
 <div class = "editpage">
+	
 	<form (submit)="onSubmit()">
 		<p>id: <input type="number" [(ngModel)]="id" name="id"></p>
 		<p>name: <input type="text" [(ngModel)]="name" name="name"></p>
@@ -9,8 +10,8 @@
 		<input type="submit" value="Submit">
 	</form>
 
- 	<div *ngFor="let i of items">
- 		<div class="shopitem">
+ 	@for (i of items; track i.id) {
+		<div class="shopitem">
 			<p>id: {{i.id}}</p>
 	 		<p>name: {{i.name}}</p>
 	 		<p>price: {{i.price}}</p>
@@ -19,5 +20,8 @@
 	 		<p>image_path: {{i.image_path}}</p>
 	 		<button (click)="removeItem(i.id)">Remove Item</button>
  		</div>
- 	</div>
+	} @empty {
+		<p>No items</p>
+	}
+
 </div>

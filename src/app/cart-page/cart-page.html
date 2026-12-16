@@ -1,7 +1,16 @@
 <div class = "storepage">
+	
 	<h1>Your Cart</h1>
-	<!-- <p>Welcome to our coffee store! Add desired items to your cart by clicking on the "Add To Cart" button</p> -->
+
 	<button (click)="clearCart()">Clear Cart</button>
-  	<div *ngFor="let i of items"> <app-cart-page-item [item]=i (removedItemFromCart)="load()"/> </div>
+
+	@for (i of items; track i.id) {
+		<app-cart-page-item [item]=i (removedItemFromCart)="load()"/> 
+	} @empty {
+		<p>No items added to your cart</p>
+		<p>You can add items by going to the store page and pressing "Add to Cart" button located on all of the items</p>
+	}
+
   	<button>Create Order</button>
+
 </div>
