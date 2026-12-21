@@ -30,9 +30,13 @@ export class EditPageItem implements OnInit {
     this.image_path= this.data.getImagePath(this.item.image_path)
   }
 
-  removeItem() {
-    this.data.removeItem(this.item.id);
-    console.log('cart-item', 'removed item with name "'+this.item.name+'" and id "'+this.item.id+'" from catalog');
-    this.removedItem.emit();
+  async removeItem() {
+    try {
+      await this.data.removeItem(this.item.id);
+      console.log('cart-item', 'removed item with name "'+this.item.name+'" and id "'+this.item.id+'" from catalog');
+      this.removedItem.emit();
+    } catch (error) {
+      console.error('cart-item', 'failed to remove item', error);
+    }
   }
 }

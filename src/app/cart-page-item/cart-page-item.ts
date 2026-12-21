@@ -30,9 +30,13 @@ export class CartPageItem implements OnInit {
     this.image_path= this.data.getImagePath(this.item.image_path)
   }
 
-  removeFromCart() {
-    this.data.removeFromCart(1, this.item.id);
-    console.log('cart-item', 'removed item with name "'+this.item.name+'" and id "'+this.item.id+'" from cart of customer with id 1');
-    this.removedItemFromCart.emit();
+  async removeFromCart() {
+    try {
+      await this.data.removeFromCart(1, this.item.id);
+      console.log('cart-item', `removed item with name "${this.item.name}" and id "${this.item.id}" from cart of customer with id 1`);
+      this.removedItemFromCart.emit();
+    } catch (error) {
+      console.error('cart-item', 'failed to remove item from cart', error);
+    }
   }
 }

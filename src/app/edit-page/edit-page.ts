@@ -42,22 +42,25 @@ export class EditPage implements OnInit {
     this.load()
   }
 
-  removeItem(id: number) {
-    this.data.removeItem(id)
-    this.changeDetectorRef.detectChanges();
-    this.load()
+  async removeItem(id: number) {
+    try {
+      await this.data.removeItem(id);
+      await this.load();
+      this.changeDetectorRef.detectChanges();
+    } catch (error) {
+      console.error('app', 'failed to remove item', error);
+    }
   }
-  load() {
-    this.data.getItems().subscribe({
-      next: (data) => { 
-        this.items = data; 
-        console.log('app', 'items loaded'); 
-        this.changeDetectorRef.detectChanges();
-        },
-      error: () => { 
-        console.log('app', 'items failed to load');
-        this.changeDetectorRef.detectChanges();
-      }
-    });
+
+  async load() {
+    try {
+      const data = await this.data.getItems();
+      this.items = data;
+      console.log('app', 'items loaded');
+    } catch {
+      console.log('app', 'items failed to load');
+    } finally {
+      this.changeDetectorRef.detectChanges();
+    }
   }
 }

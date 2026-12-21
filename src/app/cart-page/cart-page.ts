@@ -26,17 +26,15 @@ export class CartPage implements OnInit {
     this.changeDetectorRef.detectChanges();
   }
 
-  load() {
-    this.data.getCustomer(1).subscribe({
-      next: (data) => { 
-        this.items = data.cart; 
-        console.log('app', 'items loaded'); 
-        this.changeDetectorRef.detectChanges();
-        },
-      error: () => { 
-        console.log('app', 'items failed to load');
-        this.changeDetectorRef.detectChanges();
-      }
-    });
+  async load() {
+    try {
+      const data = await this.data.getCustomer(1);
+      this.items = data.cart;
+      console.log('app', 'items loaded');
+    } catch {
+      console.log('app', 'items failed to load');
+    } finally {
+      this.changeDetectorRef.detectChanges();
+    }
   }
 }

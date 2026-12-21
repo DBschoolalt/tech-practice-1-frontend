@@ -28,19 +28,17 @@ export class StorePage implements OnInit {
     this.filteredItems = this.items.filter((item) => item.name.toLowerCase().includes(term))
     this.changeDetectorRef.detectChanges()
   }
-
-  load() {
-    this.data.getItems().subscribe({
-      next: (data) => { 
-        this.items = data; 
-        this.filteredItems = this.items
-        console.log('app', 'items loaded'); 
-        this.changeDetectorRef.detectChanges();
-        },
-      error: () => { 
-        console.log('app', 'items failed to load');
-        this.changeDetectorRef.detectChanges();
-      }
-    });
+  
+  async load() {
+    try {
+      const data = await this.data.getItems();
+      this.items = data;
+      this.filteredItems = this.items;
+      console.log('app', 'items loaded');
+      this.changeDetectorRef.detectChanges();
+    } catch {
+      console.log('app', 'items failed to load');
+      this.changeDetectorRef.detectChanges();
+    }
   }
 }
